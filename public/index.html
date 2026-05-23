@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Community blog</p>
+        <h1>Blog Platform</h1>
+        <p class="subtitle">Create posts, manage your content, and keep the discussion flowing.</p>
+      </div>
+      <div class="header-actions">
+        <div id="userBadge" class="user-badge hidden"></div>
+        <button id="logoutButton" class="secondary-btn hidden">Log out</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel auth-panel">
+        <h2 id="authTitle">Sign in</h2>
+        <p class="panel-copy">Use your account to publish posts and leave comments.</p>
+
+        <form id="authForm" class="stacked-form">
+          <div id="registerNameField" class="field hidden">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your full name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter password" required />
+          </div>
+          <button id="authSubmitButton" type="submit" class="primary-btn">Login</button>
+        </form>
+
+        <p id="authToggleText" class="toggle-link">Need an account? Register</p>
+        <p class="hint">Demo account: <strong>admin@example.com</strong> / <strong>admin123</strong></p>
+      </section>
+
+      <section class="panel composer-panel">
+        <h2 id="composerTitle">Create a new post</h2>
+        <form id="postForm" class="stacked-form">
+          <div class="field">
+            <label for="postTitle">Title</label>
+            <input id="postTitle" type="text" placeholder="What are you writing about?" required />
+          </div>
+          <div class="field">
+            <label for="postContent">Content</label>
+            <textarea id="postContent" rows="6" placeholder="Share your thoughts with the community" required></textarea>
+          </div>
+          <div class="actions-row">
+            <button type="submit" class="primary-btn">Publish post</button>
+            <button type="button" id="cancelEditButton" class="secondary-btn hidden">Cancel edit</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Latest activity</p>
+          <h2>Community posts</h2>
+        </div>
+      </div>
+      <div id="postsContainer" class="posts-grid"></div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
